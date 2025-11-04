@@ -1,0 +1,387 @@
+:root {
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  --black: hsl(0, 0%, 0%);
+  --white: hsl(0, 100%, 100%);
+  --gray-500: hsl(0, 0%, 63%);
+  --gray-800: hsl(0, 0%, 27%);
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/*
+* {
+  outline: 5px solid rgba(224, 55, 216, 0.2); nice color
+}
+  */
+
+body {
+  margin: 0;
+}
+
+p,
+h1,
+h2,
+span {
+  font-family: "League Spartan", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+p {
+  color: var(--gray-500);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 3rem, 3.5em);
+  line-height: 1.1;
+  color: var(--black);
+  font-weight: 700;
+}
+
+header {
+  width: 450px;
+  display: flex;
+  z-index: 999;
+  position: absolute;
+  top: 70px;
+  left: 70px;
+  justify-content: space-around;
+  align-items: center;
+}
+
+#app {
+  margin: 0 auto;
+  text-align: center;
+  max-width: 1440px;
+  height: 100vh;
+}
+
+.arrow-left,
+.arrow-next {
+  width: clamp(65px, 70px, 75px);
+  height: clamp(65px, 70px, 75px);
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.arrow-left:hover,
+.arrow-next:hover {
+  background-color: var(--gray-800);
+}
+
+.arrows {
+  background: var(--black);
+  width: min-content;
+  flex-direction: row;
+  display: flex;
+  position: absolute;
+  bottom: 0;
+  cursor: pointer;
+}
+
+.arrows::hover {
+  background-color: var(--gray-800);
+}
+
+.bottom-center {
+  section {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    padding: 3rem;
+
+    h3 {
+      margin-bottom: 1rem;
+      color: var(--black);
+      letter-spacing: 0.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+  }
+}
+
+.bottom-slide {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  overflow: hidden;
+}
+
+.headings {
+  display: flex;
+  gap: 2rem;
+}
+
+.img-1 {
+  background: url("/assets/desktop-image-hero-1.jpg") no-repeat center/cover;
+}
+
+.img-2 {
+  background: url("/assets/desktop-image-hero-2.jpg");
+}
+
+.img-3 {
+  background: url("/assets/desktop-image-hero-3.jpg");
+}
+
+.logo {
+  width: 100px;
+  height: 20px;
+}
+
+.mobile-head,
+.mobile-arrows,
+.mobile-button {
+  display: none;
+}
+
+.left-img {
+  background: url("/assets/image-about-dark.jpg") no-repeat center/cover;
+  width: 445px;
+  min-width: 435px;
+}
+
+.shop-spacing {
+  display: flex;
+  gap: 1rem;
+  letter-spacing: 0.75rem;
+  cursor: pointer;
+}
+
+.right-img {
+  background: url("/assets/image-about-light.jpg") no-repeat center/cover;
+  width: 445px;
+  min-width: 435px;
+}
+
+.shop-text {
+  text-align: left;
+  width: 100%;
+  color: var(--black);
+  font-weight: 700;
+}
+
+.slide-container {
+  position: relative;
+  min-width: 60%;
+  overflow: clip;
+  min-height: 540px;
+}
+
+.slide {
+  min-width: 100%;
+
+  .img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+.slider {
+  display: flex;
+  height: 100%;
+}
+
+.text-section {
+  position: relative;
+  display: flex;
+
+  section {
+    background: var(--white);
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem;
+    gap: 1.5rem;
+    text-align: left;
+  }
+}
+
+.top-slide {
+  height: 90%;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  position: relative;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  margin-top: 1rem;
+  position: relative;
+}
+
+@media (max-width: 1000px) {
+  header,
+  .arrows {
+    display: none;
+  }
+
+  .wrapper {
+    margin-top: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 10;
+    display: none;
+  }
+
+  .overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    display: block;
+  }
+
+  .mobile-arrows > div {
+    cursor: pointer;
+  }
+
+  .mobile-arrows > div:hover {
+    background-color: green;
+  }
+
+  .arrow-left,
+  .arrow-next {
+    width: clamp(45px, 50px, 55px);
+    height: clamp(45px, 50px, 55px);
+  }
+
+  .bottom-slide {
+    flex-direction: column;
+  }
+
+  .bottom-center {
+    section {
+      h3 {
+        font-size: clamp(1rem, 1.2rem, 1.25rem);
+      }
+    }
+  }
+
+  .burger,
+  .close {
+    cursor: pointer;
+  }
+
+  .headings {
+    color: var(--black);
+
+    span {
+      font-weight: 700;
+    }
+  }
+
+  .left-img,
+  .right-img {
+    width: 100%;
+    min-height: 100%;
+    height: 300px;
+    min-width: 300px;
+  }
+
+  .mobile-head {
+    background-color: var(--white);
+    width: 100%;
+    height: 100px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 150;
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-head.active {
+    transform: translateY(0);
+  }
+
+  .mobile-button {
+    display: flex;
+    position: absolute;
+    margin-top: 2rem;
+    justify-content: space-between;
+    padding: 1rem;
+    left: 0;
+    top: 0;
+    margin-left: clamp(1.5rem, 2rem, 2.5rem);
+    min-width: 250px;
+    z-index: 30;
+  }
+
+  .mobile-arrows {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--black);
+    cursor: pointer;
+    z-index: 70;
+  }
+
+  .mobile-arrows:hover {
+    cursor: pointer;
+  }
+
+  .open {
+    display: flex;
+  }
+
+  .shop-spacing {
+    letter-spacing: clamp(0.25rem, 0.5rem, 0.7rem);
+  }
+
+  .slide-container {
+    width: 100%;
+    height: 300px;
+    min-height: 100%;
+  }
+
+  .top-slide {
+    flex-direction: column;
+  }
+
+  .text-section {
+    flex-direction: column;
+
+    section {
+      padding: 3rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 2.5rem, 3rem);
+    }
+  }
+}
+
+@media (min-width: 650px) {
+  .slide-container {
+    height: 600px;
+  }
+}
+
